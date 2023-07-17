@@ -10,12 +10,12 @@ Daksh SCRA attempts to identify following key areas to aid the code review proce
 
 A typical code review tool has a database of vulnerable patterns to scan for in the code, but often generates a high number of false positives depending on the tool’s maturity. Filtering out false positives requires an experienced code reviewer or security-aware developer. In contrast, DakshSCRA is a reconnaissance tool designed to provide useful insights to code reviewers about the target code base, including identifying vulnerable patterns. Although still in its early stages, Daksh SCRA supports multiple languages/platforms and will include additional features with future releases.
 
-# Key Features:
-### Automated Area of Interest Identification:
+Key Features:
+* **Automated Area of Interest Identification:**
 Daksh SCRA automates the identification of areas of interest, both within source files and in file paths. This enables code reviewers to focus their investigation on relevant areas for a more efficient review.
 
-### Intelligent Technology Reconnaissance:
+* **Intelligent Technology Reconnaissance:**
 By intelligently identifying the technologies utilized in the project, Daksh SCRA enables code reviewers to perform scans using appropriate rules. This ensures a targeted and effective review process.
 
-### Comprehensive Reporting with Guidance:
+* **Comprehensive Reporting with Guidance:**
 Daksh SCRA generates reports that provide guidance for both developers and code reviewers. This comprehensive output aids in understanding and addressing potential vulnerabilities discovered during the review.
