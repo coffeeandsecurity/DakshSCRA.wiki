@@ -1,5 +1,3 @@
-## Tool Usage
-
 $ python3 dakshscra.py -h		// To view avaialble options and arguments
 
 	usage: dakshscra.py [-h] [-r RULE_FILE] [-f FILE_TYPES] [-v] [-t TARGET_DIR] [-l {R,RF}] [-recon] [-estimate]
