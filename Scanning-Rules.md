@@ -1,7 +1,7 @@
 ## Extending Scanning Rules for New Programming Platforms
 DakshSCRA is designed to be easily extended to support any programming language without requiring changes to the source code. To add support for new languages, you simply need to create rules for the desired programming language.
 
-### Steps to Extend and Write New Rules
+**Steps to Extend and Write New Rules**
 Add the Rule Configuration Path:
 
 ### Edit the rules/scanning/rulesconfig.xml file.
