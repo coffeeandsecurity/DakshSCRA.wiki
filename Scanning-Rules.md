@@ -1,7 +1,7 @@
 ## Extending Scanning Rules
 DakshSCRA is designed to be easily extended to support any programming language without requiring changes to the source code. To add support for new languages, you simply need to create rules for the desired programming language.
 
-**Steps to Extend and Write New Rules**
+### Steps to Extend and Write New Rules
 1. Add the Rule Configuration Path:
 Edit the rules/scanning/rulesconfig.xml file.
 Include the path to your new rule file in this configuration file.
@@ -11,11 +11,13 @@ Navigate to rules/scanning/platform/
 Create a new directory for your platform, named after the platform (e.g., go for Go language).
 Inside the new directory, create an XML file named after the platform (e.g., go.xml for Go rules).
 Define your scanning rules within this XML file.
+
 Example Directory Structure
 * rules/scanning/rulesconfig.xml - Include the path to the rule file
 * rules/scanning/platform/[platform-name]/[platform-name].xml - The scanning rule file specific to a platform
 
 **Running DakshSCRA with new scanning rules**
+
 To use the tool with your new rules, run the following command:
 `python dakshscra.py -r [platform] -t [target-dir]`
 
@@ -29,6 +31,3 @@ Currently, design changes are underway to make DakshSCRA more versatile. Adding 
 Feel free to extend DakshSCRA with new rules and check back for updates. If difficulties arise when writing specific rules or if there are requests for certain areas to be covered, propose them via Github issues. Efforts will be made to allocate time to write or update those rules.
 
 Stay tuned for future updates and enhancements!
-
-
-
