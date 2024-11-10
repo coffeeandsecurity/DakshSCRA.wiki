@@ -8,8 +8,7 @@ $ python3 dakshscra.py -h		// To view avaialble options and arguments
 	-f FILE_TYPES         Specify file types to scan
 	-v                    Specify verbosity level {'-v', '-vv', '-vvv'}
 	-t TARGET_DIR         Specify target directory path
-	-l {R,RF}, --list {R,RF}
-							List rules [R] OR rules and filetypes [RF]
+	-l {R,RF}, --list {R,RF}      List rules [R] OR rules and filetypes [RF]
 	-recon                Detects platform, framework and programming language used
 	-estimate             Estimate efforts required for code review
 
@@ -26,30 +25,33 @@ The script accepts several command line arguments to customize the scan. Here ar
 - `-estimate`: Estimate efforts required for code review.
 
 
-
 ### Example Usage
-$ python3 dakshscra.py		// To view tool usage along with examples
+usage: dakshscra.py [-h] [-r RULE_FILE] [-f FILE_TYPES] [-v] [-t TARGET_DIR] [-l {R,RF}] [-recon] [-estimate]
 
-	Examples:
-	# '-f' is optional. If not specified, it will default to the corresponding filetypes of the selected rule.
-	dakshsca.py -r php -t /source_dir_path
+* Specify platforms with '-r' (single or multiple) for platform-specific rules:
+  - Single platform: dakshsca.py -r php -t /source_dir_path
+  - Multiple platforms: dakshsca.py -r php,java,cpp -t /source_dir_path
 
-	# To override default settings, other filetypes can be specified with '-f' option.
-	dakshsca.py -r php -f dotnet -t /path_to_source_dir
-	dakshsca.py -r php -f custom -t /path_to_source_dir
+    > Only the selected platform-specific rules will be applied to the corresponding project files.
 
-	# Perform reconnaissance and rule based scanning if '-recon' used with '-r' option.
-	dakshsca.py  -recon -r php -t /path_to_source_dir
+* '-f' is optional and defaults to the filetypes of the selected rule:
+    - Example: dakshsca.py -r php -t /source_dir_path
 
-	# Perform only reconnaissance if '-recon' used without the '-r' option.
-	dakshsca.py  -recon -t /path_to_source_dir
+* To override the default, specify filetypes with '-f':
+    - Example: dakshsca.py -r php -f dotnet -t /path_to_source_dir
 
-	# Verbosity: '-v' is default, '-vvv' will display all rules check within each rule category.
-	dakshsca.py -r php -vv -t /path_to_source_dir
+* Perform reconnaissance and rule-based scanning with '-recon' and '-r':
+    - Example: dakshsca.py -recon -r php -t /path_to_source_dir
 
+* Perform reconnaissance only without '-r':
+    - Example: dakshsca.py -recon -t /path_to_source_dir
 
-	Supported RULE_FILE: 	dotnet, java, php, javascript
-	Supported FILE_TYPES:	dotnet, php, java, custom, allfiles
+* Verbosity levels:
+    - '-v' is default; '-vvv' displays all rule checks within each category.
+    - Example: dakshsca.py -r php -vv -t /path_to_source_dir
+
+Note: Ensure to run the tool in the correct Python environment.
+  Example: python3 dakshsca.py -r php -t /source_dir_path
 
 
 ## Reports
