@@ -1,5 +1,5 @@
 ## Prerequisites
-- Python (version 3.x recommended) and all the libraries listed in requirements.txt
+- Python (version 3.3+ recommended) and all the libraries listed in requirements.txt
 
 ## Setting up environment to run this tool
 
