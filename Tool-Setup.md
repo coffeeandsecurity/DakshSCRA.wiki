@@ -4,13 +4,22 @@
 ## Setting up environment to run this tool
 
 #### 1. Setup a virtual environment
-	$ pip install virtualenv
+	# Recommended Method (Using venv)
+		python3 -m venv venv             # Create virtual environment
+		source venv/bin/activate         # Activate on macOS/Linux
+		# OR
+		.\venv\Scripts\activate          # Activate on Windows
 
-	$ virtualenv -p python3 {name-of-virtual-env}  		// Create a virtualenv
-	Example: virtualenv -p python3 venv
+	# Alternative (If You Have Multiple Python Installations)
+		pip install virtualenv           # Install virtualenv if not already installed
 
-	$ source {name-of-virtual-env}/bin/activate 		// To activate virtual environment you just created
-	Example: source venv/bin/activate
+		virtualenv -p python3 venv       # Create virtualenv using specific Python version
+		# Example:
+		# virtualenv -p python3 venv
+
+		source venv/bin/activate         # Activate on macOS/Linux
+		# OR
+		.\venv\Scripts\activate          # Activate on Windows
 
 After running the activate command you should see the name of your virtual env at the beginning of your terminal like this:
 	(venv) $ 
