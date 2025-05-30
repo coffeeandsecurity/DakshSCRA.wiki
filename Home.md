@@ -1,19 +1,22 @@
 DakshSCRA (Source Code Review Assist) is an open-source tool purpose-built to streamline manual source code reviews by offering actionable insights, automated reconnaissance, and vulnerability detection assistance. Unlike traditional static analysis tools that rely solely on signature-based rule matching, DakshSCRA empowers reviewers by highlighting areas of interest and providing contextual information across supported platforms and technologies.
 
 # What Sets DakshSCRA Apart
-Traditional SAST tools often generate a large volume of results, many of which can be false positives. Filtering through this noise requires deep expertise and time. DakshSCRA takes a different approach — it focuses on codebase understanding and intelligent guidance, giving reviewers the tools to make faster and more precise security decisions. 
+Traditional SAST tools often generate a large volume of results, many of which can be false positives. Filtering through this noise requires deep expertise and time. DakshSCRA takes a different approach, it focuses on codebase understanding and intelligent guidance, giving reviewers the tools to make faster and more precise security decisions. Although several automated code review tools exist, most do not offer codebase-level reconnaissance or deliver meaningful context to guide a reviewer’s investigation.
 
-Daksh SCRA attempts to identify following key areas to aid the code review process.
+DakshSCRA attempts to identify the following key areas to aid the code review process:
 
-* Technology / Platforms Used
-* Functionalities
-* Use Cases
-* Point of interests (vulnerable patterns)
-* Libraries Used and many more useful information
+* Technologies or platforms used
+* Functionalities implemented
+* Use cases handled by the application
+* Points of interest (e.g., potentially vulnerable patterns)
+* Libraries and dependencies
+* Other useful code-level metadata
 
-A typical code review tool has a database of vulnerable patterns to scan for in the code, but often generates a high number of false positives depending on the tool’s maturity. Filtering out false positives requires an experienced code reviewer or security-aware developer. In contrast, DakshSCRA is a reconnaissance tool designed to provide useful insights to code reviewers about the target code base, including identifying vulnerable patterns. Although still in its early stages, Daksh SCRA supports multiple languages/platforms and will include additional features with future releases.
+Traditional code review tools typically rely on predefined vulnerability pattern databases to perform scans. However, these tools can produce a large number of false positives, especially when the rule sets are broad or not finely tuned. Accurately reviewing such results often requires an experienced reviewer or a security-conscious developer.
 
-Key Features:
+In contrast, DakshSCRA serves as a reconnaissance tool that enhances the code review process by offering meaningful insights about the target codebase. It identifies both high-level architecture and specific vulnerable patterns worth manual validation. Though still in its early stages, DakshSCRA already supports multiple programming languages and platforms, with more features planned for future releases.
+
+# Key Features:
 * **Automated Area of Interest Identification:**
 Daksh SCRA automates the identification of areas of interest, both within source files and in file paths. This enables code reviewers to focus their investigation on relevant areas for a more efficient review.
 
