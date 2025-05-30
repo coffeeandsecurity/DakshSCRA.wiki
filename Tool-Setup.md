@@ -63,6 +63,6 @@ pip install -r requirements.txt
 
 ## 🎯 Next Step
 
-Once the environment is ready and dependencies are installed, proceed to the [Tool Usage Guide](#) for available options and commands.
+Once the environment is ready and dependencies are installed, proceed to the [Tool Usage Guide](https://github.com/coffeeandsecurity/DakshSCRA/wiki/Tool-Usage) for available options and commands.
 
 ---
