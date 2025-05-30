@@ -1,82 +1,115 @@
-$ python3 dakshscra.py -h		// To view avaialble options and arguments
+# 🛠️ Usage
 
-	usage: dakshscra.py [-h] [-r RULE_FILE] [-f FILE_TYPES] [-v] [-t TARGET_DIR] [-l {R,RF}] [-recon] [-estimate]
+```bash
+$ python3 dakshscra.py -h     # View available options and arguments
+```
 
-	options:
-	-h, --help            show this help message and exit
-	-r RULE_FILE          Specify platform specific rule name
-	-f FILE_TYPES         Specify file types to scan
-	-v                    Specify verbosity level {'-v', '-vv', '-vvv'}
-	-t TARGET_DIR         Specify target directory path
-	-l {R,RF}, --list {R,RF}      List rules [R] OR rules and filetypes [RF]
-	-recon                Detects platform, framework and programming language used
-	-estimate             Estimate efforts required for code review
+## Command Syntax
 
-## Command Line Arguments
+```
+usage: dakshscra.py [-h] [-r RULE_FILE] [-f FILE_TYPES] [-v | -vv | -vvv] 
+                    [-t TARGET_DIR] [-l {R,RF}] [-recon] [-estimate]
+```
 
-The script accepts several command line arguments to customize the scan. Here are the available options:
+## Available Options
 
-- `-r <rule_file>`: Specify the platform-specific rule name.
-- `-f <file_types>`: Specify file types to scan.
-- `-v`: Increase verbosity level (use `-v`, `-vv`, or `-vvv`).
-- `-t <target_dir>`: Specify the target directory path for scanning.
-- `-l <rules_filetypes>`: List rules (`R`) or rules and file types (`RF`).
-- `-recon`: Detect platform, framework, and programming language used.
-- `-estimate`: Estimate efforts required for code review.
+- `-h, --help`  
+  Show help message and exit
 
+- `-r RULE_FILE`  
+  Specify rule types/platforms to apply. Supports comma-separated list (e.g., `php,java`), or use `auto` to auto-detect platforms
 
-### Example Usage
-usage: dakshscra.py [-h] [-r RULE_FILE] [-f FILE_TYPES] [-v] [-t TARGET_DIR] [-l {R,RF}] [-recon] [-estimate]
+- `-f FILE_TYPES`  
+  Manually specify filetypes (optional; auto-detected if omitted)
 
-* Specify platforms with '-r' (single or multiple) for platform-specific rules:
-  - Single platform: dakshsca.py -r php -t /source_dir_path
-  - Multiple platforms: dakshsca.py -r php,java,cpp -t /source_dir_path
+- `-v`, `-vv`, `-vvv`  
+  Set verbosity level: `-v` (default), `-vv` (more details), `-vvv` (full rule-level breakdown)
 
-    > Only the selected platform-specific rules will be applied to the corresponding project files.
+- `-t TARGET_DIR`  
+  Specify path to the target code directory
 
-* '-f' is optional and defaults to the filetypes of the selected rule:
-    - Example: dakshsca.py -r php -t /source_dir_path
+- `-l {R,RF}`, `--list {R,RF}`  
+  List available rules (`R`) or both rules and filetypes (`RF`)
 
-* To override the default, specify filetypes with '-f':
-    - Example: dakshsca.py -r php -f dotnet -t /path_to_source_dir
+- `-recon`  
+  Perform software-level reconnaissance to detect platform, language, and tech stack
 
-* Perform reconnaissance and rule-based scanning with '-recon' and '-r':
-    - Example: dakshsca.py -recon -r php -t /path_to_source_dir
+- `-estimate`  
+  Estimate code review effort (Beta feature)
 
-* Perform reconnaissance only without '-r':
-    - Example: dakshsca.py -recon -t /path_to_source_dir
+---
 
-* Verbosity levels:
-    - '-v' is default; '-vvv' displays all rule checks within each category.
-    - Example: dakshsca.py -r php -vv -t /path_to_source_dir
+## 🔍 Example Usage
 
-Note: Ensure to run the tool in the correct Python environment.
-  Example: python3 dakshsca.py -r php -t /source_dir_path
+### 📌 Platform-Specific Scanning
+```bash
+python3 dakshscra.py -r php -t /path/to/project
+```
 
+### 📌 Multi-Platform Scanning
+```bash
+python3 dakshscra.py -r php,java,cpp -t /path/to/project
+```
 
-## Reports
-The tool generates reports in three formats: HTML, PDF, and TEXT. Although the HTML and PDF reports are still being improved, they are currently in a reasonably good state. With each subsequent iteration, these reports will continue to be refined and improved even further.
+### 📌 Smart Auto-Detection of Platforms and Rules
+```bash
+python3 dakshscra.py -r auto -t /path/to/project
+```
 
-### Vulnerability Scanning Report
-###### HTML Report:
-* DakshSCRA/reports/html/report.html	
-###### PDF Report:
-* DakshSCRA/reports/html/report.pdf
-###### RAW TEXT Based Reports: 	
-* Areas of Interest - Identified Patterns : 	DakshSCRA/reports/text/areas_of_interest.txt
-* Areas of Interest - Project Files: 	DakshSCRA/reports/text/filepaths_aoi.txt
-* Identified Project Files:		DakshSCRA/runtime/filepaths.txt	
+### 📌 Override Filetype Detection
+```bash
+python3 dakshscra.py -r php -f dotnet -t /path/to/project
+```
 
-### Reconnaissance (Recon) Report
-* Reconnaissance Summary: /reports/text/recon.txt
+### 📌 Recon + Scan
+```bash
+python3 dakshscra.py -recon -r java -t /path/to/project
+```
 
-Note: Currently, the reconnaissance report is created in a text format. However, in upcoming releases, the plan is to incorporate it into the vulnerability scanning report, which will be available in both HTML and PDF formats.
+### 📌 Recon Only
+```bash
+python3 dakshscra.py -recon -t /path/to/project
+```
 
+### 📌 Effort Estimation (Beta)
+```bash
+python3 dakshscra.py -estimate -t /path/to/project
+```
 
-### Code Review Effort Estimation Report
-* Effort estimation report: /reports/html/estimation.html
+> 💡 Ensure you're using the correct Python environment (e.g., a virtualenv or Python 3+)
 
-Note: At present, the effort estimation for the source code review is in its early stages. It is considered experimental and will be developed and refined through several iterations. Improvements will be made over multiple releases, as the formula and the concept are new and require time to be honed to achieve accuracy or reasonable estimation.
+---
 
-Currently, the report is generated in HTML format. However, in future releases, there are plans to also provide it in PDF format.
+## 📊 Reports
 
+The tool generates comprehensive reports in **HTML**, **PDF**, and **TEXT** formats.
+
+### 🔒 Vulnerability Scanning Reports
+
+| Format | Path |
+|--------|------|
+| **HTML** | `DakshSCRA/reports/html/report.html` |
+| **PDF** | `DakshSCRA/reports/pdf/report.pdf` |
+| **Raw Text** - Identified Patterns | `DakshSCRA/reports/text/areas_of_interest.txt` |
+| **Raw Text** - File Paths (AoI) | `DakshSCRA/reports/text/filepaths_aoi.txt` |
+| **Raw Text** - All Project Files | `DakshSCRA/runtime/filepaths.txt` |
+
+---
+
+### 🕵️ Reconnaissance Report
+
+| Format | Path |
+|--------|------|
+| **TEXT** | `DakshSCRA/reports/text/recon.txt` |
+
+> 📌 *Future versions will integrate recon data into HTML/PDF reports for better visual context.*
+
+---
+
+### 📈 Code Review Effort Estimation Report
+
+| Format | Path |
+|--------|------|
+| **HTML** | `DakshSCRA/reports/html/estimation.html` |
+
+> ⚠️ *This feature is in **beta**. The estimation formula is evolving and will be refined in future versions. PDF format support is planned.*
