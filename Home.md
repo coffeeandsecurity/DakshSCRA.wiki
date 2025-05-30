@@ -7,10 +7,10 @@ DakshSCRA attempts to identify the following key areas to aid the code review pr
 
 * Technologies or platforms used
 * Functionalities implemented
-* Use cases handled by the application
+* Use cases and business logic coverage
 * Points of interest (e.g., potentially vulnerable patterns)
-* Libraries and dependencies
-* Other useful code-level metadata
+* Third-party Libraries and related metadata
+* Other relevant contextual information
 
 Traditional code review tools typically rely on predefined vulnerability pattern databases to perform scans. However, these tools can produce a large number of false positives, especially when the rule sets are broad or not finely tuned. Accurately reviewing such results often requires an experienced reviewer or a security-conscious developer.
 
