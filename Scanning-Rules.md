@@ -1,6 +1,6 @@
 # 📌 Extending Scanning Rules in DakshSCRA
 
-**DakshSCRA** is designed to be modular and easily extensible. Adding support for a new programming language or platform requires no changes to the core engine—only the creation of structured XML-based rule files and updating the rule configuration registry.
+**DakshSCRA** is designed to be modular and easily extensible. Adding support for a new programming language or platform requires no changes to the core engine. Instead, it only involves creating structured XML-based rule files and updating the rule configuration registry.
 
 ---
 
