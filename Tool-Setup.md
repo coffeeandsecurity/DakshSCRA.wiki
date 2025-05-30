@@ -1,32 +1,68 @@
-## Prerequisites
-- Python (version 3.3+ recommended) and all the libraries listed in requirements.txt
+# 🛠️ Prerequisites
 
-## Setting up environment to run this tool
+- **Python 3.6+** (minimum 3.3, but 3.6+ recommended)
+- Required Python packages listed in `requirements.txt`
 
-#### 1. Setup a virtual environment
-	# Recommended Method (Using venv)
-		python3 -m venv venv             # Create virtual environment
-		source venv/bin/activate         # Activate on macOS/Linux
-		# OR
-		.\venv\Scripts\activate          # Activate on Windows
+---
 
-	# Alternative (If You Have Multiple Python Installations)
-		pip install virtualenv           # Install virtualenv if not already installed
+# ⚙️ Setting Up the Environment
 
-		virtualenv -p python3 venv       # Create virtualenv using specific Python version
-		# Example:
-		# virtualenv -p python3 venv
+To avoid dependency conflicts and maintain portability, it's recommended to use a **Python virtual environment**.
 
-		source venv/bin/activate         # Activate on macOS/Linux
-		# OR
-		.\venv\Scripts\activate          # Activate on Windows
+---
 
-After running the activate command you should see the name of your virtual env at the beginning of your terminal like this:
-	(venv) $ 
+## ✅ Step 1: Create and Activate a Virtual Environment
 
-#### 2. Ensure all required libraries are installed within the virtual environment
-You must run the below command after activating the virtual environment as mentioned in the previous steps.
+### Using `venv` (Built-in Module — Recommended)
 
-	pip install -r requirements.txt
+```bash
+# Create a virtual environment
+python3 -m venv venv
 
-Once the above step successfully installs all the required libraries, refer to the tool usage section for the commands to run the tool.
+# Activate on macOS/Linux
+source venv/bin/activate
+
+# OR activate on Windows
+.env\Scriptsctivate
+```
+
+---
+
+### Using `virtualenv` (Optional for Multi-Version Management)
+
+```bash
+# Install virtualenv if not already installed
+pip install virtualenv
+
+# Create virtual environment using a specific Python version
+virtualenv -p python3 venv
+
+# Activate on macOS/Linux
+source venv/bin/activate
+
+# OR activate on Windows
+.env\Scriptsctivate
+```
+
+> After activation, your terminal prompt should look like:
+> ```bash
+> (venv) $
+> ```
+
+---
+
+## ✅ Step 2: Install Dependencies
+
+Ensure the virtual environment is activated, then run:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 🎯 Next Step
+
+Once the environment is ready and dependencies are installed, proceed to the [Tool Usage Guide](#) for available options and commands.
+
+---
