@@ -7,15 +7,32 @@
 
 ## 🌟 What Sets DakshSCRA Apart
 
-Traditional SAST tools often produce a flood of findings, many of which are false positives. These tools require time and expertise to filter. **DakshSCRA** takes a unique approach — focusing on codebase comprehension, technology detection and guidance-driven reviews. This gives reviewers the clarity to make faster and more precise decisions.
+Traditional SAST tools often produce a flood of findings, many of which are false positives. These tools require time and expertise to filter. DakshSCRA takes a unique approach by focusing on codebase comprehension, technology detection and guidance-driven reviews. This gives reviewers the clarity to make faster and more precise decisions.
 
-### Key Areas Identified:
-- Technologies or platforms used
-- Functionalities implemented
-- Use cases and business logic coverage
-- Points of interest (e.g., potentially vulnerable patterns)
-- Third-party libraries and metadata
-- Other relevant contextual information
+### 🔍 Key Areas Identified:
+#### ✅ Code Scanning Functionality
+- **Points of Interest (e.g., Potentially Vulnerable Patterns)**  
+  Highlights suspicious or high-risk code constructs that require manual inspection based on platform-specific rule sets.
+
+#### ✅ Reconnaissance Functionality
+- **Technologies or Platforms Used**  
+  Detects frameworks, languages, and platforms in the codebase to guide rule selection and scanning focus.
+
+#### ✅ File Path Discovery Functionality
+- **Functionalities Implemented**  
+  Discovers and organizes code files that reflect key workflows or modules based on their paths and locations.
+
+#### 🧩 In Progress / Upcoming Features
+- **Use Cases and Business Logic Coverage**  
+  Future capability to infer application logic flows and map associated security controls or gaps.
+
+- **Third-party Libraries and Metadata**  
+  Planned enhancement to extract library usage, versioning, and associated risks.
+
+- **Other Relevant Contextual Information**  
+  Will include indicators such as privilege boundaries, config files, authentication logic, or insecure integrations.
+
+_Last updated: 31-May-2025_
 
 While typical tools rely on broad vulnerability pattern matching, **DakshSCRA** enhances the code review process by delivering both architectural context and pointed patterns for manual validation.
 
