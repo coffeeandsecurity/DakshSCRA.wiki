@@ -59,7 +59,7 @@ virtualenv -p python3 venv
 source venv/bin/activate
 
 # Activate on Windows
-venv\Scripts\activate
+.\venv\Scripts\activate
 ```
 
 > After activation, your terminal should look like:
