@@ -43,7 +43,7 @@ python3 -m venv venv
 source venv/bin/activate
 
 # Activate on Windows
-venv\Scripts\activate
+.\venv\Scripts\activate
 ```
 
 #### Using `virtualenv` (optional, for multiple Python versions)
