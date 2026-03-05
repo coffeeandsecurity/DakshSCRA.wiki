@@ -1,79 +1,53 @@
+# DakshSCRA Wiki
 
-# 🛡️ DakshSCRA - Source Code Review Assist
+DakshSCRA (Source Code Review Assist) helps reviewers identify high value Areas of Interest in source code with context that supports faster and more accurate manual verification.
 
-**DakshSCRA** (Source Code Review Assist) is an open-source tool designed to streamline manual source code reviews. It offers actionable insights, automated reconnaissance, and vulnerability detection guidance. Unlike traditional static analysis tools that rely solely on signature-based rule matching, DakshSCRA highlights **Areas of Interest** and presents rich contextual information across supported platforms and technologies.
+This wiki is the operational guide for setup, scanning workflows, reporting and rule authoring.
 
----
+For expanded documentation and blog content, use the official docs portal:
 
-## 🌟 What Sets DakshSCRA Apart
+- https://dakshlabs.com/#docs
 
-Traditional SAST tools often produce a flood of findings, many of which are false positives. These tools require time and expertise to filter. DakshSCRA takes a unique approach by focusing on codebase comprehension, technology detection and guidance-driven reviews. This gives reviewers the clarity to make faster and more precise decisions.
+## What DakshSCRA Does
 
-### 🔍 Key Areas Identified:
-#### ✅ Code Scanning Functionality
-- **Points of Interest (e.g., Potentially Vulnerable Patterns)**  
-  Highlights suspicious or high-risk code constructs that require manual inspection based on platform-specific rule sets.
+- Detects platforms and frameworks used in a target codebase
+- Runs rule-driven scans to surface Areas of Interest
+- Produces HTML, PDF, text and JSON outputs for review teams
+- Supports baseline suppression and scan state resume for long engagements
+- Provides optional analysis views for deeper investigation
 
-#### ✅ Reconnaissance Functionality
-- **Technologies or Platforms Used**  
-  Detects frameworks, languages, and platforms in the codebase to guide rule selection and scanning focus.
+## Who This Is For
 
-#### ✅ File Path Discovery Functionality
-- **Functionalities Implemented**  
-  Discovers and organizes code files that reflect key workflows or modules based on their paths and locations.
+- Security consultants performing source code assessments
+- Internal AppSec teams running repeatable review workflows
+- Engineering teams that need review coverage before release
 
-#### 🧩 In Progress / Upcoming Features
-- **Use Cases and Business Logic Coverage**  
-  Future capability to infer application logic flows and map associated security controls or gaps.
+## Quick Start Paths
 
-- **Third-party Libraries and Metadata**  
-  Planned enhancement to extract library usage, versioning, and associated risks.
+- Setup environment: [Tool Setup](Tool-Setup)
+- Run first scan: [Tool Usage](Tool-Usage)
+- Extend coverage: [Scanning Rules](Scanning-Rules)
+- Understand report locations: [Reports and Outputs](Reports-and-Outputs)
+- Tune runtime defaults: [Configuration Reference](Configuration-Reference)
 
-- **Other Relevant Contextual Information**  
-  Will include indicators such as privilege boundaries, config files, authentication logic, or insecure integrations.
+## Current Supported Rule Families
 
-_Last updated: 31-May-2025_
+- dotnet, php, java, javascript
+- kotlin, python, go, c, cpp
+- android, ios, reactnative, flutter, xamarin, ionic, nativescript, cordova
+- ruby, rust, common
 
-While typical tools rely on broad vulnerability pattern matching, **DakshSCRA** enhances the code review process by delivering both architectural context and pointed patterns for manual validation.
+## Recommended Reading Order
 
----
+1. Tool Setup
+2. Tool Usage
+3. Reports and Outputs
+4. Scanning Rules
+5. Configuration Reference
 
-## ✨ Key Features
+## Notes
 
-🔍 **Automated Area of Interest Identification**  
-Identifies code segments and file paths that warrant closer inspection. Enables reviewers to focus efforts on relevant sections of the codebase.
+- This wiki tracks practical usage.
+- Detailed walkthroughs and release-oriented articles are maintained at https://dakshlabs.com/#docs.
 
-🧠 **Technology and Platform Detection**  
-Detects platforms and technologies used in the project to apply the most appropriate rules automatically.
-
-📦 **Multi-Platform Rule Support**  
-Supports PHP, .NET, Java, JavaScript, Kotlin, Python, Go, C, C++, and Android.
-
-📑 **Actionable Reports in Multiple Formats**  
-Generates HTML, PDF, and Text reports. Includes rule hits, file tracebacks, developer tips, and reviewer notes.
-
-📐 **Effort Estimation (Beta)**  
-Estimates manual review efforts based on rule coverage, file counts, and platforms involved.
-
----
-
-# ❓ Frequently Asked Questions (FAQs)
-
-💬 **Q1: Does DakshSCRA rely solely on rule-based bug detection?**  
-🟢 **A:** No. DakshSCRA highlights potential vulnerabilities as "Points of Interest" instead of raising strict rule violations. These are cues for deeper manual review.
-
-💬 **Q2: How does it identify bugs or risky code?**  
-🟢 **A:** Rules for each platform point to suspicious code patterns. These help reviewers quickly narrow down and validate possible security issues.
-
-💬 **Q3: Can you give an example?**  
-🟢 **A:** If DakshSCRA detects the use of `$_GET` in PHP, it flags it as a point of interest. Reviewers are prompted to check whether it's sanitized or misused.
-
-💬 **Q4: How does this approach help reviewers?**  
-🟢 **A:** It reduces noise and guides the reviewer toward real issues — speeding up the process and improving accuracy.
-
-💬 **Q5: Where do I see these findings and notes?**  
-🟢 **A:** In the reports. Findings are grouped by platform, each with developer and reviewer notes to assist validation.
-
----
-
-📌 **Note:** DakshSCRA is under active development. More features and improved scanning logic are expected in future releases.
+Last updated: March 5, 2026
