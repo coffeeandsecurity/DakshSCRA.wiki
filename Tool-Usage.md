@@ -1,115 +1,111 @@
-# 🛠️ Usage
+# Tool Usage
+
+## Basic Help
 
 ```bash
-$ python3 dakshscra.py -h     # View available options and arguments
+python dakshscra.py -h
 ```
 
-## Command Syntax
+## CLI Syntax
 
+```text
+usage: dakshscra.py [-h] [-r RULES] [-f FILE_TYPES] [-v] [-t TARGET_DIR]
+                    [-l {R,RF}] [-recon] [-rs] [-estimate] [--pdf-from-json]
+                    [-rpt FORMATS] [--json-input-dir PATH] [--pdf-output PATH]
+                    [--pdf-multi-dir PATH] [--pdf-single-only] [--analysis]
+                    [--no-analysis] [--loc] [--baseline-file PATH]
+                    [--baseline-generate] [--no-baseline] [--resume-scan]
+                    [--state-file PATH] [--state-disable] [--state-enable]
 ```
-usage: dakshscra.py [-h] [-r RULE_FILE] [-f FILE_TYPES] [-v | -vv | -vvv] 
-                    [-t TARGET_DIR] [-l {R,RF}] [-recon] [-estimate]
-```
 
-## Available Options
+## Core Options
 
-- `-h, --help`  
-  Show help message and exit
+- `-r RULES`: Rule families to run (example: `php,java`) or `auto`
+- `-f FILE_TYPES`: Override detected file types
+- `-t TARGET_DIR`: Target source path
+- `-v`, `-vv`, `-vvv`: Verbosity level
+- `-l R` or `-l RF`: List rules or rules and filetypes
 
-- `-r RULE_FILE`  
-  Specify rule types/platforms to apply. Supports comma-separated list (e.g., `php,java`), or use `auto` to auto-detect platforms
+## Modes
 
-- `-f FILE_TYPES`  
-  Manually specify filetypes (optional; auto-detected if omitted)
+- `-recon`: Reconnaissance mode for tech stack detection
+- `-rs` or `--recon-strict`: High confidence recon filter
+- `-estimate`: Effort estimation mode
+- `--pdf-from-json`: Regenerate PDF from existing JSON output
 
-- `-v`, `-vv`, `-vvv`  
-  Set verbosity level: `-v` (default), `-vv` (more details), `-vvv` (full rule-level breakdown)
+## Analysis Controls
 
-- `-t TARGET_DIR`  
-  Specify path to the target code directory
+- `--analysis` or `--analyse`: Force enable analyzer stage
+- `--no-analysis`: Disable analyzer stage for current run
+- `--loc`: Count effective lines of code
 
-- `-l {R,RF}`, `--list {R,RF}`  
-  List available rules (`R`) or both rules and filetypes (`RF`)
+## Baseline and Resume Controls
 
-- `-recon`  
-  Perform software-level reconnaissance to detect platform, language, and tech stack
+- `--baseline-file PATH`: Apply suppression baseline file
+- `--baseline-generate`: Generate baseline from current findings
+- `--no-baseline`: Disable baseline for current run
+- `--resume-scan`: Resume interrupted scan
+- `--state-file PATH`: Custom state file location
+- `--state-disable`: Disable state checkpointing
+- `--state-enable`: Force enable state checkpointing
 
-- `-estimate`  
-  Estimate code review effort (Beta feature)
+## Common Workflows
 
----
+### Scan a Single Platform
 
-## 🔍 Example Usage
-
-### 📌 Platform-Specific Scanning
 ```bash
-python3 dakshscra.py -r php -t /path/to/project
+python dakshscra.py -r php -t ./src
 ```
 
-### 📌 Multi-Platform Scanning
+### Scan Multiple Platforms
+
 ```bash
-python3 dakshscra.py -r php,java,cpp -t /path/to/project
+python dakshscra.py -r php,java,cpp -t ./src
 ```
 
-### 📌 Smart Auto-Detection of Platforms and Rules
+### Auto Detect and Scan
+
 ```bash
-python3 dakshscra.py -r auto -t /path/to/project
+python dakshscra.py -r auto -t ./src
 ```
 
-### 📌 Override Filetype Detection
+### Recon Only
+
 ```bash
-python3 dakshscra.py -r php -f dotnet -t /path/to/project
+python dakshscra.py -recon -t ./src
 ```
 
-### 📌 Recon + Scan
+### Recon with Strict Filtering
+
 ```bash
-python3 dakshscra.py -recon -r java -t /path/to/project
+python dakshscra.py -recon -rs -t ./src
 ```
 
-### 📌 Recon Only
+### Generate Baseline for Existing Findings
+
 ```bash
-python3 dakshscra.py -recon -t /path/to/project
+python dakshscra.py -r auto -t ./src --baseline-generate
 ```
 
-### 📌 Effort Estimation (Beta)
+### Resume Interrupted Run
+
 ```bash
-python3 dakshscra.py -estimate -t /path/to/project
+python dakshscra.py -r auto -t ./src --resume-scan
 ```
 
-> 💡 Ensure you're using the correct Python environment (e.g., a virtualenv or Python 3+)
+### Generate PDF from Existing JSON
 
----
+```bash
+python dakshscra.py --pdf-from-json
+```
 
-## 📊 Reports
+## Outputs After Typical Scan
 
-The tool generates comprehensive reports in **HTML**, **PDF**, and **TEXT** formats.
+- `reports/html/`
+- `reports/pdf/`
+- `reports/text/`
+- `reports/json/`
 
-### 🔒 Vulnerability Scanning Reports
+See [Reports and Outputs](Reports-and-Outputs) for exact paths.
 
-| Format | Path |
-|--------|------|
-| **HTML** | `DakshSCRA/reports/html/report.html` |
-| **PDF** | `DakshSCRA/reports/pdf/report.pdf` |
-| **Raw Text** - Identified Patterns | `DakshSCRA/reports/text/areas_of_interest.txt` |
-| **Raw Text** - File Paths (AoI) | `DakshSCRA/reports/text/filepaths_aoi.txt` |
-| **Raw Text** - All Project Files | `DakshSCRA/runtime/filepaths.txt` |
-
----
-
-### 🕵️ Reconnaissance Report
-
-| Format | Path |
-|--------|------|
-| **TEXT** | `DakshSCRA/reports/text/recon.txt` |
-
-> 📌 *Future versions will integrate recon data into HTML/PDF reports for better visual context.*
-
----
-
-### 📈 Code Review Effort Estimation Report
-
-| Format | Path |
-|--------|------|
-| **HTML** | `DakshSCRA/reports/html/estimation.html` |
-
-> ⚠️ *This feature is in **beta**. The estimation formula is evolving and will be refined in future versions. PDF format support is planned.*
+For detailed examples and blog-style walkthroughs, see https://dakshlabs.com/#docs.
