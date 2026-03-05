@@ -1,108 +1,73 @@
-# 📌 Extending Scanning Rules in DakshSCRA
+# Scanning Rules
 
-**DakshSCRA** is designed to be modular and easily extensible. Adding support for a new programming language or platform requires no changes to the core engine. Instead, it only involves creating structured XML-based rule files and updating the rule configuration registry.
+This page explains how to add new rule families and maintain existing rules.
 
----
+## Rule Registry
 
-## 🧩 Steps to Add a New Platform or Language
+Primary registry file:
 
-### Step 1: Register the Rule File
-Update the rule configuration file:
+- `rules/scanning/rulesconfig.xml`
 
-- **File Path:** `rules/scanning/rulesconfig.xml`
-- **Action:** Add a new `<rule>` entry pointing to the desired platform-specific rule file.
+Each `<rule>` entry in this file points to a platform or framework rule file.
 
-### Step 2: Create the Rule File
-- Navigate to: `rules/scanning/platform/`
-- Create a subdirectory named after the platform (e.g., `go/`, `ruby/`)
-- Inside the directory, create a rule file using the same name as the platform (e.g., `go.xml`)
+## Rule File Locations
 
-Rules should follow the existing XML schema that includes categories, patterns (regex), severities, file associations, and remediation notes.
+Rule files live under:
 
----
+- `rules/scanning/platform/`
 
-## 📁 Example Directory Structure
-
-```bash
-rules/
-└── scanning/
-    ├── rulesconfig.xml                 # Main configuration file to register rules
-    └── platform/
-        ├── php/php.xml
-        ├── java/java.xml
-        ├── go/go.xml                   # Example: New platform rule added here
-```
-
----
-
-## ▶️ Running with Custom Rules
-
-Once the rule file is added and configured, scanning can be initiated as follows:
-
-```bash
-python dakshscra.py -r go -t /path/to/codebase
-```
-
-For scanning multiple platforms:
-
-```bash
-python dakshscra.py -r php,go,java -t /path/to/project
-```
-
-Or use the **auto-detection** feature:
-
-```bash
-python dakshscra.py -r auto -t /path/to/project
-```
-
----
-
-## 🛠 Rule Structure and Format
-
-Each rule XML entry typically includes:
-
-- `Category`: Logical grouping (e.g., Input Validation, Cryptographic Issues)
-- `Pattern`: Regex-based detection criteria
-- `Description`: Brief explanation of the issue
-- `Remediation`: Suggested mitigation
-- `FileTypes`: Target file extensions
-
-Refer to examples in:
+Examples:
 
 - `rules/scanning/platform/php/php.xml`
 - `rules/scanning/platform/java/java.xml`
+- `rules/scanning/platform/python/python.xml`
 
----
+## Add a New Platform Rule Family
 
-## 🤝 Contributing Scanning Rules
+1. Create folder under `rules/scanning/platform/<platform>/`
+2. Add `<platform>.xml` rule file
+3. Register this file in `rules/scanning/rulesconfig.xml`
+4. Validate by running `dakshscra.py -l R`
+5. Run test scan with `dakshscra.py -r <platform> -t <target>`
 
-Community contributions are welcome. Suggestions for new platforms or rule categories can be proposed via [GitHub Issues](https://github.com/YourRepoHere/issues) or pull requests.
+## Rule Entry Components
 
-Submissions focused on underrepresented platforms, unique vulnerability categories, or real-world insecure patterns will help expand DakshSCRA’s effectiveness and coverage.
+Typical XML rule entries include:
 
----
+- Category
+- Pattern (`regex`)
+- Rule description
+- Vulnerability context
+- Developer guidance
+- Reviewer guidance
+- File type targeting
 
-## 🚧 Current Development Priorities
+## RDL Support
 
-Recent development efforts are focused on:
+DakshSCRA supports optional `<rdl>` in rules for conditional checks beyond direct regex matches.
 
-- Improving report structure and visual clarity (especially PDF)
-- Enhancing auto-detection logic for filetypes and platform inference
-- Refining effort estimation modules
-- Increasing rule coverage for supported platforms
+Minimal example:
 
-While expanding into new platforms is currently secondary, new rules for existing platforms are actively being added in upcoming releases.
+```xml
+<rule>
+  <name>Conditional SQLi Check</name>
+  <regex><![CDATA[(?i)\\b(?:mysql_query|mysqli_query|->query)\\s*\\(]]></regex>
+  <rdl><![CDATA[[FLAG:\$_(GET|POST|REQUEST|COOKIE)][IF(MISSING:\b(?:prepare|bindParam|bindValue|PDO::prepare)\b)]]></rdl>
+  <rule_desc>Potential SQL query execution with direct input sources.</rule_desc>
+</rule>
+```
 
----
+## Rule Development Recommendations
 
-## 📣 What’s Next
+- Keep rule intent narrow and testable
+- Add clear reviewer notes that indicate validation steps
+- Avoid high-noise patterns unless they deliver clear triage value
+- Reuse category naming across platforms for consistency
 
-Planned enhancements in future versions include:
+## Contribution Guidelines
 
-- A **rule writing assistant utility** for guided rule creation
-- YAML-based rule support (optional)
-- Centralized documentation of all rules with example matches
+- Validate rules on sample vulnerable and non-vulnerable snippets
+- Keep regex performance in mind for large codebases
+- Submit incremental updates for easier review
 
----
-
-*Updated on: May 30, 2025*
+More rule-writing examples and detailed articles are available at https://dakshlabs.com/#docs.
