@@ -107,5 +107,6 @@ python dakshscra.py --pdf-from-json
 - `reports/json/`
 
 See [Reports and Outputs](Reports-and-Outputs) for exact paths.
+For listing output reference, see [Supported Rules and Frameworks](Supported-Rules-and-Frameworks).
 
 For detailed examples and blog-style walkthroughs, see https://dakshlabs.com/#docs.
