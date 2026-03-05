@@ -72,3 +72,5 @@ python3 dakshscra.py -l RF
 - Values are generated from `rules/scanning/rulesconfig.xml` and `rules/scanning/frameworkconfig.xml`.
 - Run these commands after rule updates to verify current platform and framework coverage.
 - For deeper documentation and release notes, see https://dakshlabs.com/#docs.
+
+Last updated: March 5, 2026
